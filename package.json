@@ -1,0 +1,26 @@
+{
+  "name": "core-memories-center",
+  "version": "1.0.0",
+  "description": "مركز ذكرياتي الأساسية: لعبة ويب عربية لتعلّم المشاعر",
+  "scripts": {
+    "start": "node tests/serve.js 8080",
+    "test": "node tests/e2e.js",
+    "screens": "node tests/screens.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fatimaxail/inside-out-emotion-recognition.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/fatimaxail/inside-out-emotion-recognition/issues"
+  },
+  "homepage": "https://github.com/fatimaxail/inside-out-emotion-recognition#readme",
+  "devDependencies": {
+    "@fontsource/tajawal": "^5.3.1",
+    "playwright-core": "^1.65.2"
+  }
+}

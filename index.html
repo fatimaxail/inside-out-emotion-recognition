@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>مركز ذكرياتي الأساسية</title>
+  <meta name="description" content="لعبة تفاعلية لتلاميذ المرحلة الابتدائية للتعرّف على المشاعر من خلال ذكريات قصيرة متحركة.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23b9b4f0'/%3E%3Cpath d='M14 34c8-12 16 8 24-4s12-2 14 2' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" aria-label="مركز ذكرياتي الأساسية">
+
+      <!-- الغرفة (تتحرك معها الكاميرا في المشهد الختامي) -->
+      <div id="room">
+        <svg class="room-bg" viewBox="0 0 1600 900" aria-hidden="true">
+          <defs>
+            <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#231b58"/><stop offset="1" stop-color="#4a3a92"/>
+            </linearGradient>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8ea4ee"/><stop offset=".65" stop-color="#c9b6ec"/><stop offset="1" stop-color="#f3c9df"/>
+            </linearGradient>
+            <radialGradient id="floorG" cx=".5" cy=".2" r=".7">
+              <stop offset="0" stop-color="#7c6ad0"/><stop offset="1" stop-color="#2c2266"/>
+            </radialGradient>
+            <linearGradient id="pedG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#bdb4e6"/><stop offset=".45" stop-color="#f4f1ff"/><stop offset="1" stop-color="#a99fd8"/>
+            </linearGradient>
+          </defs>
+          <rect width="1600" height="900" fill="url(#wallG)"/>
+          <g class="windows">
+            <g transform="translate(240 0)"><path d="M-100 620 L-100 360 Q-100 250 0 250 Q100 250 100 360 L100 620 Z" fill="url(#skyG)" opacity=".75"/></g>
+            <g transform="translate(520 0)"><path d="M-100 620 L-100 360 Q-100 250 0 250 Q100 250 100 360 L100 620 Z" fill="url(#skyG)" opacity=".75"/></g>
+            <g transform="translate(800 0)"><path d="M-110 620 L-110 350 Q-110 236 0 236 Q110 236 110 350 L110 620 Z" fill="url(#skyG)" opacity=".85"/></g>
+            <g transform="translate(1080 0)"><path d="M-100 620 L-100 360 Q-100 250 0 250 Q100 250 100 360 L100 620 Z" fill="url(#skyG)" opacity=".75"/></g>
+            <g transform="translate(1360 0)"><path d="M-100 620 L-100 360 Q-100 250 0 250 Q100 250 100 360 L100 620 Z" fill="url(#skyG)" opacity=".75"/></g>
+            <path d="M40 620 L1560 620" stroke="#6c5cc0" stroke-width="10"/>
+            <g fill="none" stroke="#6c5cc0" stroke-width="14">
+              <path d="M140 620 L140 360 Q140 250 240 250 Q340 250 340 360 L340 620"/>
+              <path d="M420 620 L420 360 Q420 250 520 250 Q620 250 620 360 L620 620"/>
+              <path d="M690 620 L690 350 Q690 236 800 236 Q910 236 910 350 L910 620"/>
+              <path d="M980 620 L980 360 Q980 250 1080 250 Q1180 250 1180 360 L1180 620"/>
+              <path d="M1260 620 L1260 360 Q1260 250 1360 250 Q1460 250 1460 360 L1460 620"/>
+            </g>
+          </g>
+          <ellipse cx="800" cy="860" rx="1100" ry="300" fill="url(#floorG)"/>
+          <ellipse cx="800" cy="770" rx="230" ry="34" fill="#c9bff5" opacity=".25"/>
+          <!-- قاعدة الكرة -->
+          <path d="M688 606 Q800 640 912 606 L900 628 Q800 660 700 628 Z" fill="#d9d2f6"/>
+          <path d="M748 640 Q800 652 852 640 L834 742 Q800 752 766 742 Z" fill="url(#pedG)"/>
+          <ellipse cx="800" cy="748" rx="96" ry="20" fill="url(#pedG)"/>
+        </svg>
+
+        <div id="shelf" aria-label="رفّ الذكريات">
+          <div class="shelf-board"></div>
+        </div>
+
+        <div id="console">
+          <div class="console-lights" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div id="consoleText">المس الكرة لتشاهد ذكرى</div>
+          <div class="console-lights" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- كرة الذكرى: هي زر البدء، وتكبر لتصبح شاشة الذكرى -->
+      <button id="orb" class="orb" type="button" aria-label="المس الكرة لتشاهد ذكرى">
+        <span class="orb-base"></span>
+        <span class="orb-scene" id="orbScene"></span>
+        <span class="orb-tint"></span>
+        <svg class="orb-threads" viewBox="0 0 100 100" aria-hidden="true">
+          <g class="th th1"><path d="M18 52 C30 30 48 70 62 44 S84 40 86 56"/></g>
+          <g class="th th2"><path d="M20 40 C36 58 52 26 66 52 S80 66 84 46"/></g>
+          <g class="th th3"><path d="M24 62 C40 44 56 72 72 50"/></g>
+          <g class="th th4"><path d="M30 32 C44 46 60 30 74 40"/></g>
+        </svg>
+        <span class="orb-glass"></span>
+        <span class="orb-name" id="orbName"></span>
+      </button>
+
+      <div id="orbCaption" aria-live="polite"></div>
+      <div id="sparkles" aria-hidden="true"></div>
+
+      <!-- الترجمة الظاهرة -->
+      <div id="subtitle" class="sub" aria-live="polite" hidden></div>
+
+      <!-- لوحة الأسئلة -->
+      <section id="panel" aria-live="polite" hidden>
+        <h2 id="panelQ"></h2>
+        <p id="panelRecall"></p>
+        <div id="bubble" hidden><span class="bubble-avatar" aria-hidden="true">أنا</span><span id="bubbleText"></span></div>
+        <div id="options"></div>
+        <div id="panelActions">
+          <button id="btnRewatch" class="btn-secondary" type="button">↻ شاهد الذكرى مرة أخرى</button>
+          <button id="btnContinue" class="btn-primary" type="button" hidden>تابع ◂</button>
+        </div>
+      </section>
+
+      <!-- المشهد الختامي -->
+      <div id="gather"></div>
+      <section id="finale" hidden>
+        <p id="finaleMsg">
+          <span>هذه ذكرياتك الأساسية،</span>
+          <span>وبدونها ما كنتَ ما أنتَ عليه اليوم.</span>
+          <span>وكلُّ شعورٍ فيها مقبول.</span>
+        </p>
+        <p id="exploreHint" hidden>المس أي كرة لتشاهد ذكراها من جديد</p>
+        <div id="finaleActions">
+          <button id="btnExplore" class="btn-primary" type="button">استكشف ذكرياتي</button>
+          <button id="btnReplay" class="btn-secondary" type="button">العب من جديد</button>
+        </div>
+      </section>
+      <div id="exploreBar" hidden>
+        <button id="btnExploreAgain" class="btn-secondary" type="button">↻ شاهد مرة أخرى</button>
+        <button id="btnExploreBack" class="btn-primary" type="button">عودة إلى ذكرياتي</button>
+      </div>
+
+      <!-- شريط علوي: التقدّم والصوت -->
+      <div id="topbar">
+        <div id="progress" aria-live="polite"></div>
+        <div class="controls">
+          <button id="btnSound" type="button" aria-pressed="true" aria-label="الصوت مفعّل" title="الصوت">🔊</button>
+          <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="مستوى الصوت">
+          <button id="btnFull" type="button" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
